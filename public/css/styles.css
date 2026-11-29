@@ -21,7 +21,12 @@
 
 body {
   margin: 0;
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  font-family:
+    "Inter",
+    -apple-system,
+    BlinkMacSystemFont,
+    "Segoe UI",
+    sans-serif;
   font-weight: 400;
   font-size: 17px;
   line-height: 1.6;
@@ -159,7 +164,13 @@ img {
   width: 34px;
   height: 34px;
   border-radius: 10px;
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--ink) 50%, var(--ink) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--ink) 50%,
+    var(--ink) 100%
+  );
 }
 
 .nav-links {
@@ -178,7 +189,7 @@ img {
 }
 
 .nav-links a:hover,
-.nav-links a[aria-current='page'] {
+.nav-links a[aria-current="page"] {
   color: var(--orange-dark);
 }
 
@@ -193,7 +204,13 @@ img {
 }
 
 .site-header--home .logo-mark {
-  background: linear-gradient(135deg, var(--orange) 0%, var(--orange) 50%, var(--white) 50%, var(--white) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--orange) 0%,
+    var(--orange) 50%,
+    var(--white) 50%,
+    var(--white) 100%
+  );
 }
 
 .site-header--home .container {
@@ -238,7 +255,7 @@ img {
 
 .hero-inner {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 56px;
 }
 
@@ -260,6 +277,7 @@ img {
 .hero-media {
   width: 600px;
   flex-shrink: 0;
+  flex-wrap: wrap;
 }
 
 .hero-image {
@@ -267,7 +285,8 @@ img {
   aspect-ratio: 4 / 3;
   object-fit: cover;
   border-radius: var(--radius);
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 /* Trust strip */
@@ -339,7 +358,7 @@ img {
 }
 
 .check-list li::before {
-  content: '';
+  content: "";
   position: absolute;
   left: 0;
   top: 6px;
@@ -458,7 +477,7 @@ img {
 }
 
 .icon-dot::after {
-  content: '';
+  content: "";
   position: absolute;
   inset: 13px;
   border-radius: 50%;
@@ -755,6 +774,19 @@ img {
     font-size: 30px;
   }
 
+  .hero-inner {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    flex-direction: column;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    display: flex;
+  }
+
   .section {
     padding: 64px 0;
   }
@@ -789,7 +821,7 @@ img {
   }
 
   .card-grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: 6fr;
   }
 
   .cta-body {
@@ -798,5 +830,17 @@ img {
 
   .footer-grid {
     grid-template-columns: 1fr;
+  }
+
+  .nav-links {
+    flex-direction: column;
+    display: flex;
+  }
+  .hero-inner {
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    flex-shrink: 0;
+    flex-direction: column;
   }
 }
