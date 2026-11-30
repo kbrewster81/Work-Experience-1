@@ -767,6 +767,25 @@ img {
   padding-top: 24px;
 }
 
+@media (min-width: 769px) and (max-width: 980px) {
+  .site-header--home .container {
+    flex-wrap: wrap;
+  }
+
+  .site-header--home .nav-links {
+    flex-wrap: wrap;
+    row-gap: 12px;
+  }
+
+  .site-header--home .nav-links li {
+    min-width: auto;
+  }
+
+  .hero-media {
+    flex-shrink: 1;
+  }
+}
+
 @media (max-width: 768px) {
   h1 {
     font-size: 40px;
@@ -865,5 +884,9 @@ img {
     width: 100%;
     max-width: 600px;
     order: -1;
+  }
+
+  .site-header--home .nav-links a {
+    white-space: normal;
   }
 }
