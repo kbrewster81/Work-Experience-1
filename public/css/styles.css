@@ -823,6 +823,7 @@ img {
   .site-header--home .nav-links {
     flex-wrap: wrap;
     row-gap: 12px;
+  }
 
   .section {
     padding: 64px 0;
@@ -876,8 +877,7 @@ img {
   .site-header--home .nav-links {
     flex-wrap: wrap;
     row-gap: 12px;
-  }  
-
+  }
 
   .hero-inner {
     width: 100%;
