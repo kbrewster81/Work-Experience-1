@@ -214,7 +214,7 @@ img {
 }
 
 .site-header--home .container {
-  flex-wrap: nowrap;
+  flex-wrap: wrap;
 }
 
 .site-header--home nav {
@@ -222,8 +222,10 @@ img {
 }
 
 .site-header--home .nav-links {
-  flex-wrap: nowrap;
-  gap: 0;
+  flex-direction: row;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
 }
 
 .site-header--home .nav-links li {
@@ -275,7 +277,8 @@ img {
 }
 
 .hero-media {
-  width: 600px;
+  width: 100%;
+  max-width: 600px;
   flex-shrink: 0;
   flex-wrap: wrap;
 }
@@ -421,11 +424,25 @@ img {
   border-radius: var(--radius);
 }
 
+@font-face {
+  font-family: "Inter";
+  src: url("../Fonts/inter-v20-latin-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Inter";
+  src: url("../Fonts/inter-v20-latin-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 /* Playbook */
 
 .playbook-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
   gap: 28px;
 }
 
@@ -765,7 +782,7 @@ img {
   padding-top: 24px;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 980px) {
   h1 {
     font-size: 40px;
   }
@@ -776,10 +793,39 @@ img {
 
   .hero-inner {
     width: 100%;
+    flex-direction: column-reverse;
+    align-items: center;
+    min-width: 0;
+  }
+
+  .hero-media {
+    width: 100%;
+    max-width: 600px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .hero-image {
+    display: block;
+    width: 100%;
     max-width: 100%;
-    height: auto;
-    flex-shrink: 0;
-    flex-direction: column;
+  }
+
+  .site-header--home nav {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .playbook-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .site-header--home .nav-links {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
   }
 
   .nav-links {
@@ -792,7 +838,7 @@ img {
   }
 
   .feature-row {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 32px;
     margin-bottom: 64px;
   }
@@ -802,7 +848,7 @@ img {
   }
 
   .card-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .contact-layout {
@@ -811,7 +857,12 @@ img {
   }
 
   .footer-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .footer-grid > * {
+    min-width: 0;
+    overflow-wrap: anywhere;
   }
 }
 
@@ -841,6 +892,6 @@ img {
     max-width: 100%;
     height: auto;
     flex-shrink: 0;
-    flex-direction: column;
+    flex-direction: column-reverse;
   }
 }
