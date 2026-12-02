@@ -816,10 +816,6 @@ img {
     min-width: 0;
   }
 
-  .playbook-grid {
-    grid-template-columns: 1fr;
-  }
-
   .site-header--home .nav-links {
     display: flex;
     flex-direction: row;
