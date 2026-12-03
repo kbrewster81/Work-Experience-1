@@ -673,7 +673,7 @@ img {
 }
 
 .honeypot {
-  display: none;
+  display: none !important;
 }
 
 .contact-form textarea {
