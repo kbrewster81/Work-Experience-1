@@ -12,7 +12,7 @@ form.addEventListener("submit", async (event) => {
   statusEl.className = "form-status";
 
   const data = Object.fromEntries(new FormData(form));
-  data.formLoadTime = "";
+  data.formLoadTime = formLoadTime;
 
   try {
     const response = await fetch("/contact", {
@@ -20,7 +20,7 @@ form.addEventListener("submit", async (event) => {
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(data),
     });
-    
+
     const result = await response.json();
 
     if (!result.ok) {
