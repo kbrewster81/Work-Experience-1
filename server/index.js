@@ -17,8 +17,12 @@ app.post("/contact", (req, res) => {
   if (req.body.honeypot) {
     return res.json({ ok: true });
   }
+
+  if (!req.body.formLoadTime) {
+    return res.json({ ok: true });
+  }
   const elapsed = Date.now() - Number(req.body.formLoadTime);
-  console.log(elapsed);
+
   if (!Number.isFinite(elapsed) || elapsed < 3000) {
     return res.json({ ok: true });
   }

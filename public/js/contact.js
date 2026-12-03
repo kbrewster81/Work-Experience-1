@@ -12,14 +12,8 @@ form.addEventListener("submit", async (event) => {
   statusEl.className = "form-status";
 
   const data = Object.fromEntries(new FormData(form));
-  data.formLoadTime = formLoadTime;
+  data.formLoadTime = "";
 
-  console.log(data);
-
-  if (data.honeypot) {
-    button.disabled = false;
-    return;
-  }
   try {
     const response = await fetch("/contact", {
       method: "POST",
