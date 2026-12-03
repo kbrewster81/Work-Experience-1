@@ -672,6 +672,10 @@ img {
   margin-bottom: 20px;
 }
 
+.honeypot {
+  display: none;
+}
+
 .contact-form textarea {
   min-height: 160px;
   resize: vertical;
